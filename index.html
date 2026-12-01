@@ -13,7 +13,7 @@
     .header h2 { color: #0b1e3e; font-size: 1.5rem; margin-bottom: 0.5rem; }
     .header p { color: #6c7d99; font-size: 0.9rem; }
     
-    /* NAYA DESCRIPTION BOX */
+    /* DESCRIPTION BOX */
     .description-box {
       background: #eef5ff;
       border-left: 4px solid #1a3b8c;
@@ -44,14 +44,24 @@
       <p>LoanVanta Pro App</p>
     </div>
 
-    <!-- DESCRIPTION BOX (YAHAN AAP APNI MARZI KA TEXT LIKH SAKTE HAIN) -->
     <div class="description-box">
       <i class="fas fa-info-circle" style="color: #1a3b8c;"></i> 
-      <strong>Note:</strong> Kripya apni sahi details bharein. Payment complete karne ke baad WhatsApp button par click karein taaki aapka payment record Admin tak pahunch sake. Bina details bheje payment accept nahi hoga.
+      <strong>Note:</strong> Kripya apni sahi details bharein. Payment complete karne ke baad WhatsApp button par click karein taaki aapka payment record Admin tak pahunch sake.
     </div>
 
     <!-- FORM SECTION -->
     <div id="formSection">
+      
+      <!-- NAYA: APP NAME KA OPTION -->
+      <div class="form-group">
+        <label>Application Name</label>
+        <select id="appName" style="width: 100%; padding: 1rem; border: 1.5px solid #d3e0f5; border-radius: 12px; font-size: 1rem; outline: none; background: white;">
+          <option value="LoanVanta Pro">LoanVanta Pro</option>
+          <option value="Loan Vanta">Loan Vanta</option>
+          <option value="Other App">Other App</option>
+        </select>
+      </div>
+
       <div class="form-group">
         <label>Customer Name</label>
         <input type="text" id="custName" placeholder="Enter your full name">
@@ -95,6 +105,7 @@
     // ==========================================
 
     function initiatePayment() {
+      const app = document.getElementById('appName').value;
       const name = document.getElementById('custName').value.trim();
       const mobile = document.getElementById('custMobile').value.trim();
       const loanId = document.getElementById('loanId').value.trim();
@@ -110,11 +121,11 @@
         return;
       }
 
-      // 1. Prepare UPI Link (Hidden UPI ID)
-      const upiLink = `upi://pay?pa=${ADMIN_UPI_ID}&pn=LoanVantaPro&am=${amount}&cu=INR`;
+      // 1. Prepare UPI Link (Yahan App Name UPI me dikhega)
+      const upiLink = `upi://pay?pa=${ADMIN_UPI_ID}&pn=${encodeURIComponent(app)}&am=${amount}&cu=INR`;
       
-      // 2. Prepare WhatsApp Message for Admin
-      const message = `*🔔 New Payment Received!*%0A%0A*Name:* ${name}%0A*Mobile:* ${mobile}%0A*Loan ID:* ${loanId}%0A*Amount:* ₹${amount}%0A%0A_Please verify this payment in your UPI App._`;
+      // 2. Prepare WhatsApp Message for Admin (App Name ke saath)
+      const message = `*🔔 New Payment Received!*%0A%0A*App Name:* ${app}%0A*Name:* ${name}%0A*Mobile:* ${mobile}%0A*Loan ID:* ${loanId}%0A*Amount:* ₹${amount}%0A%0A_Please verify this payment in your UPI App._`;
       const whatsappLink = `https://wa.me/${ADMIN_WHATSAPP}?text=${message}`;
 
       // 3. Open UPI App

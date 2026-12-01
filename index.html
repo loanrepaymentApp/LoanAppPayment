@@ -1,142 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loan Repayment - LoanVanta Pro</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
-    body { background: linear-gradient(145deg, #f8faff 0%, #eef2fd 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 1.5rem; }
-    .payment-card { max-width: 500px; width: 100%; background: #fff; border-radius: 2rem; padding: 2rem; box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 1px solid #e0e9fa; }
-    .header { text-align: center; margin-bottom: 1.5rem; }
-    .header h2 { color: #0b1e3e; font-size: 1.5rem; margin-bottom: 0.5rem; }
-    .header p { color: #6c7d99; font-size: 0.9rem; }
-    
-    /* DESCRIPTION BOX */
-    .description-box {
-      background: #eef5ff;
-      border-left: 4px solid #1a3b8c;
-      padding: 1rem;
-      border-radius: 10px;
-      margin-bottom: 1.5rem;
-      font-size: 0.9rem;
-      color: #2b405e;
-      line-height: 1.5;
-    }
-
-    .form-group { margin-bottom: 1.2rem; }
-    .form-group label { display: block; font-weight: 600; color: #1d3b6b; margin-bottom: 0.4rem; font-size: 0.9rem; }
-    .form-group input { width: 100%; padding: 1rem; border: 1.5px solid #d3e0f5; border-radius: 12px; font-size: 1rem; outline: none; transition: 0.2s; }
-    .form-group input:focus { border-color: #1a3b8c; box-shadow: 0 0 0 3px rgba(26, 59, 140, 0.1); }
-    .btn-pay { width: 100%; padding: 1.2rem; background: #1a3b8c; color: white; font-weight: 700; font-size: 1.1rem; border: none; border-radius: 12px; cursor: pointer; margin-top: 1rem; display: flex; justify-content: center; align-items: center; gap: 0.5rem; transition: 0.2s; }
-    .btn-pay:hover { background: #0f2c66; }
-    .success-msg { display: none; text-align: center; margin-top: 1.5rem; }
-    .success-msg i { font-size: 3rem; color: #28a745; margin-bottom: 1rem; }
-    .btn-whatsapp { display: flex; justify-content: center; align-items: center; gap: 0.5rem; background: #25D366; color: white; text-decoration: none; padding: 1rem; border-radius: 12px; font-weight: bold; margin-top: 1rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Repayment</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+  body {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #fff;
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .header p {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-top: 6px;
+  }
+  .form-body {
+    padding: 24px;
+  }
+  .field {
+    margin-bottom: 16px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #d0d7e2;
+    border-radius: 10px;
+    font-size: 15px;
+    color: #1a1a1a;
+    background: #f8fafc;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .field input:focus {
+    border-color: #2a5298;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(42,82,152,0.12);
+  }
+  .field input[readonly] {
+    background: #eef2f8;
+    color: #2a5298;
+    font-weight: 600;
+    cursor: not-allowed;
+  }
+  .btn-pay {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 6px 18px rgba(30,60,114,0.35);
+  }
+  .btn-pay:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(30,60,114,0.45);
+  }
+  .btn-pay:active {
+    transform: translateY(1px);
+  }
+  .secure-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: #888;
+    margin-top: 16px;
+  }
+  .secure-note span {
+    color: #2a5298;
+    font-weight: 600;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 11px;
+    color: #9aa5b5;
+    border-top: 1px solid #eef1f6;
+  }
+</style>
 </head>
 <body>
 
-  <div class="payment-card">
-    <div class="header">
-      <h2><i class="fas fa-shield-alt" style="color: #1a3b8c;"></i> Secure Repayment</h2>
-      <p>LoanVanta Pro App</p>
-    </div>
-
-    <div class="description-box">
-      <i class="fas fa-info-circle" style="color: #1a3b8c;"></i> 
-      <strong>Note:</strong> Kripya apni sahi details bharein. Payment complete karne ke baad WhatsApp button par click karein taaki aapka payment record Admin tak pahunch sake.
-    </div>
-
-    <!-- FORM SECTION -->
-    <div id="formSection">
-      
-      <!-- NAYA: APP NAME KA OPTION -->
-      <div class="form-group">
-        <label>Application Name</label>
-        <select id="appName" style="width: 100%; padding: 1rem; border: 1.5px solid #d3e0f5; border-radius: 12px; font-size: 1rem; outline: none; background: white;">
-          <option value="LoanVanta Pro">LoanVanta Pro</option>
-          <option value="Loan Vanta">Loan Vanta</option>
-          <option value="Other App">Other App</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label>Customer Name</label>
-        <input type="text" id="custName" placeholder="Enter your full name">
-      </div>
-      <div class="form-group">
-        <label>Mobile Number</label>
-        <input type="tel" id="custMobile" placeholder="Enter 10-digit mobile number" maxlength="10">
-      </div>
-      <div class="form-group">
-        <label>Loan ID</label>
-        <input type="text" id="loanId" placeholder="Enter your Loan ID">
-      </div>
-      <div class="form-group">
-        <label>Loan Amount (₹)</label>
-        <input type="number" id="loanAmount" placeholder="Enter amount to pay">
-      </div>
-
-      <button class="btn-pay" onclick="initiatePayment()">
-        <i class="fas fa-lock"></i> Make Payment
-      </button>
-    </div>
-
-    <!-- SUCCESS & ADMIN NOTIFICATION SECTION -->
-    <div id="successSection" class="success-msg">
-      <i class="fas fa-check-circle"></i>
-      <h3 style="color: #0b1e3e; margin-bottom: 0.5rem;">Payment Initiated!</h3>
-      <p style="color: #6c7d99; font-size: 0.9rem; margin-bottom: 1.5rem;">Please complete the payment in your UPI App. After payment, click the button below to send details to Admin.</p>
-      
-      <a href="#" id="adminNotifyBtn" class="btn-whatsapp" target="_blank">
-        <i class="fab fa-whatsapp"></i> Send Details to Admin
-      </a>
-    </div>
-
+<div class="container">
+  <div class="header">
+    <h1>Loan Repayment</h1>
+    <p>Secure Payment Portal</p>
   </div>
 
-  <script>
-    // ==========================================
-    // YAHAN AAP APNI UPI ID AUR ADMIN NUMBER CHANGE KAR SAKTE HAIN
-    const ADMIN_UPI_ID = "safiyashaikh821@amazonpay"; 
-    const ADMIN_WHATSAPP = "917667142217"; 
-    // ==========================================
+  <div class="form-body">
+    <div class="field">
+      <label for="customerName">Customer Name</label>
+      <input type="text" id="customerName" placeholder="Enter your full name" required>
+    </div>
 
-    function initiatePayment() {
-      const app = document.getElementById('appName').value;
-      const name = document.getElementById('custName').value.trim();
-      const mobile = document.getElementById('custMobile').value.trim();
-      const loanId = document.getElementById('loanId').value.trim();
-      const amount = document.getElementById('loanAmount').value.trim();
+    <div class="field">
+      <label for="mobileNo">Mobile Number</label>
+      <input type="tel" id="mobileNo" placeholder="10-digit mobile number" maxlength="10" required>
+    </div>
 
-      // Validation
-      if(!name || !mobile || !loanId || !amount) {
-        alert("Please fill all the details before proceeding.");
-        return;
-      }
-      if(mobile.length < 10) {
-        alert("Please enter a valid 10-digit mobile number.");
-        return;
-      }
+    <div class="field">
+      <label for="loanId">Loan ID</label>
+      <input type="text" id="loanId" placeholder="Enter your Loan ID" required>
+    </div>
 
-      // 1. Prepare UPI Link (Yahan App Name UPI me dikhega)
-      const upiLink = `upi://pay?pa=${ADMIN_UPI_ID}&pn=${encodeURIComponent(app)}&am=${amount}&cu=INR`;
-      
-      // 2. Prepare WhatsApp Message for Admin (App Name ke saath)
-      const message = `*🔔 New Payment Received!*%0A%0A*App Name:* ${app}%0A*Name:* ${name}%0A*Mobile:* ${mobile}%0A*Loan ID:* ${loanId}%0A*Amount:* ₹${amount}%0A%0A_Please verify this payment in your UPI App._`;
-      const whatsappLink = `https://wa.me/${ADMIN_WHATSAPP}?text=${message}`;
+    <div class="field">
+      <label for="loanAmount">Loan Amount (₹)</label>
+      <input type="number" id="loanAmount" placeholder="Enter amount to pay" min="1" required>
+    </div>
 
-      // 3. Open UPI App
-      window.location.href = upiLink;
+    <button class="btn-pay" onclick="makePayment()">Make Payment</button>
 
-      // 4. Show Success Section and Update Admin Button
-      document.getElementById('formSection').style.display = 'none';
-      document.getElementById('successSection').style.display = 'block';
-      document.getElementById('adminNotifyBtn').href = whatsappLink;
-    }
-  </script>
+    <p class="secure-note">🔒 100% Secure Payment via <span>UPI</span></p>
+  </div>
+
+  <div class="footer">© Loan Repayment Portal</div>
+</div>
+
+<script>
+  /* =====================================================
+     YAHAN APNI UPI ID DAALEIN (customer ko nahi dikhegi)
+     ===================================================== */
+  const MERCHANT_UPI_ID = "yourupi@bank";   // <-- APNI UPI ID yahan likhein
+  const MERCHANT_NAME   = "Loan Recovery";  // <-- Payee ka naam (optional)
+
+  function makePayment() {
+    // Field values
+    const name   = document.getElementById('customerName').value.trim();
+    const mobile = document.getElementById('mobileNo').value.trim();
+    const loanId = document.getElementById('loanId').value.trim();
+    const amount = document.getElementById('loanAmount').value.trim();
+
+    // Validation
+    if (!name) { alert("Kripya Customer Name bharein."); return; }
+    if (!/^[0-9]{10}$/.test(mobile)) { alert("Kripya sahi 10-digit Mobile Number bharein."); return; }
+    if (!loanId) { alert("Kripya Loan ID bharein."); return; }
+    if (!amount || Number(amount) <= 0) { alert("Kripya sahi Loan Amount bharein."); return; }
+
+    // UPI deep link banao (customer ko UPI ID dikhegi nahi)
+    const note = encodeURIComponent("LoanID: " + loanId + " | " + name);
+    const upiLink = "upi://pay?pa=" + encodeURIComponent(MERCHANT_UPI_ID) +
+                    "&pn=" + encodeURIComponent(MERCHANT_NAME) +
+                    "&am=" + encodeURIComponent(amount) +
+                    "&cu=INR" +
+                    "&tn=" + note;
+
+    // Payment app open karo
+    window.location.href = upiLink;
+  }
+</script>
 
 </body>
 </html>
